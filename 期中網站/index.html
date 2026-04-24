@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-TW">
+
+<head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>朝陽美食地圖 | CYUT Food Guide</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <style>
+                .material-symbols-outlined {
+                        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                }
+        </style>
+        <script id="tailwind-config">
+                tailwind.config = {
+                        darkMode: "class",
+                        theme: {
+                                extend: {
+                                        "colors": {
+                                                "on-tertiary-fixed-variant": "#3a4d00",
+                                                "on-surface": "#1b1c1a",
+                                                "tertiary-fixed-dim": "#aad630",
+                                                "on-tertiary-container": "#8ab200",
+                                                "surface-container-low": "#f5f3ef",
+                                                "secondary-fixed": "#ffdcc4",
+                                                "primary-fixed": "#fedcbe",
+                                                "surface-bright": "#fbf9f5",
+                                                "inverse-surface": "#30312e",
+                                                "inverse-primary": "#e1c1a4",
+                                                "on-primary-fixed-variant": "#59422c",
+                                                "primary-fixed-dim": "#e1c1a4",
+                                                "on-error-container": "#93000a",
+                                                "on-error": "#ffffff",
+                                                "surface-container-highest": "#e4e2de",
+                                                "on-surface-variant": "#4e453d",
+                                                "on-secondary-container": "#683300",
+                                                "error-container": "#ffdad6",
+                                                "on-error": "#ffffff",
+                                                "surface-dim": "#dbdad6",
+                                                "on-primary-container": "#bd9f83",
+                                                "error": "#ba1a1a",
+                                                "on-secondary-fixed": "#301400",
+                                                "tertiary-fixed": "#c6f34c",
+                                                "surface-tint": "#725a42",
+                                                "secondary-container": "#fc943b",
+                                                "on-primary-fixed": "#291806",
+                                                "outline": "#80756c",
+                                                "on-tertiary-fixed": "#151f00",
+                                                "on-background": "#1b1c1a",
+                                                "on-tertiary": "#ffffff",
+                                                "surface": "#fbf9f5",
+                                                "tertiary-container": "#304000",
+                                                "inverse-on-surface": "#f2f0ed",
+                                                "outline-variant": "#d2c4ba",
+                                                "on-primary": "#ffffff",
+                                                "on-secondary-fixed-variant": "#703800",
+                                                "primary-container": "#4b3621",
+                                                "primary": "#33210d",
+                                                "surface-container": "#efeeea",
+                                                "on-secondary": "#ffffff",
+                                                "surface-container-high": "#eae8e4",
+                                                "secondary-fixed-dim": "#ffb781",
+                                                "background": "#fbf9f5",
+                                                "secondary": "#934b00",
+                                                "tertiary": "#1d2900",
+                                                "surface-variant": "#e4e2de",
+                                                "surface-container-lowest": "#ffffff"
+                                        },
+                                        "borderRadius": {
+                                                "DEFAULT": "0.25rem",
+                                                "lg": "0.5rem",
+                                                "xl": "0.75rem",
+                                                "full": "9999px"
+                                        },
+                                        "spacing": {
+                                                "sm": "8px",
+                                                "xs": "4px",
+                                                "md": "16px",
+                                                "xl": "48px",
+                                                "unit": "4px",
+                                                "gutter": "24px",
+                                                "container-max": "1200px",
+                                                "lg": "24px"
+                                        },
+                                        "fontFamily": {
+                                                "label-md": ["Plus Jakarta Sans"],
+                                                "h1": ["Plus Jakarta Sans"],
+                                                "h3": ["Plus Jakarta Sans"],
+                                                "h2": ["Plus Jakarta Sans"],
+                                                "caption": ["Plus Jakarta Sans"],
+                                                "body-lg": ["Plus Jakarta Sans"],
+                                                "body-md": ["Plus Jakarta Sans"]
+                                        },
+                                        "fontSize": {
+                                                "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                                                "h1": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                                                "h3": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                                                "h2": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                                                "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                                                "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                                                "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                                        }
+                                },
+                        },
+                }
+        </script>
+        <style>
+                body {
+                        min-height: max(884px, 100dvh);
+                }
+        </style>
+</head>
+
+<body
+        class="bg-background font-body-md text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+        <!-- TopAppBar -->
+        <header
+                class="fixed top-0 left-0 w-full z-50 bg-[#FDFBF7] dark:bg-stone-950 border-b border-stone-200/50 dark:border-stone-800 shadow-sm">
+                <div class="max-w-[1200px] mx-auto flex items-center justify-between px-6 py-4">
+                        <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[#4B3621]"
+                                        data-icon="restaurant_menu">restaurant_menu</span>
+                                <h1
+                                        class="text-xl font-bold text-[#4B3621] dark:text-stone-100 font-['Plus_Jakarta_Sans'] tracking-tight">
+                                        朝陽美食地圖</h1>
+                        </div>
+                        <nav class="hidden md:flex items-center gap-8">
+                                <a class="text-orange-600 dark:text-orange-400 font-bold font-['Plus_Jakarta_Sans'] transition-colors duration-300"
+                                        href="#">首頁</a>
+                                <a class="text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 px-3 py-1 rounded-lg transition-colors duration-300"
+                                        href="#restaurants">美食推薦</a>
+                                <a class="text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 px-3 py-1 rounded-lg transition-colors duration-300"
+                                        href="#map">地圖</a>
+                        </nav>
+                        <button
+                                class="bg-secondary text-on-secondary px-4 py-2 rounded-full font-label-md scale-98 active:scale-95 transition-transform hover:bg-secondary-container hover:text-on-secondary-container">
+                                學生登入
+                        </button>
+                </div>
+        </header>
+        <main class="pt-20">
+                <!-- Hero Section -->
+                <section class="relative h-[600px] flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 z-0">
+                                <img alt="Main Food Image" class="w-full h-full object-cover brightness-[0.7]"
+                                        data-alt="Warmly lit cozy cafe interior with wooden tables, soft ambient lighting, and students studying with coffee cups and pastry plates"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2uNINxvqeTnOurWv7QqaKI4vt_4UzIBuvaK_WhBebxW5PRn4KvU7fanNVWtWmVWI2Y-LiIbGQOFwpIbhL7bm8_Nn8nbzaanBfJNzttrWMmUAY3zV-F6MX-62KYRnB7LpPdS9m3k8js68ffKbMBqi7xL-rIbiBkZLrVT0l4zgnMspfwEEdRL14fflze6-Gph92pgNIJc5JewTQ2JaBsiv_zGbYDvUiljeeVnOVE3agH4lsj3EuJ_ridkFlzIjib9EKK79w_HM72PQ" />
+                        </div>
+                        <div class="relative z-10 text-center px-6 max-w-3xl">
+                                <h1 class="font-h1 text-white mb-6 drop-shadow-md">朝陽科大美食推薦地圖</h1>
+                                <p class="font-body-lg text-white/90 mb-10 drop-shadow-sm">
+                                        下課後也能輕鬆找到好吃的在地美食，專為朝陽學生打造的午餐與宵夜指南。</p>
+                                <a class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-8 py-4 rounded-full font-h3 hover:scale-105 active:scale-95 transition-all shadow-lg"
+                                        href="#restaurants">
+                                        <span>開始探索美食</span>
+                                        <span class="material-symbols-outlined" data-icon="explore">explore</span>
+                                </a>
+                        </div>
+                </section>
+                <!-- Restaurant Recommendation Grid -->
+                <section class="max-w-[1200px] mx-auto px-6 py-xl" id="restaurants">
+                        <div class="flex items-center justify-between mb-lg">
+                                <div class="space-y-2">
+                                        <h2 class="font-h2 text-primary">精選推薦餐廳</h2>
+                                        <p class="text-on-surface-variant">吉峰路上的超人氣美味，滿足挑剔的味蕾</p>
+                                </div>
+                                <div class="flex gap-2">
+                                        <span
+                                                class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-4 py-1 rounded-full text-caption flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[14px]" data-icon="eco"
+                                                        style="font-variation-settings: 'FILL' 1;">eco</span> 健康蔬食
+                                        </span>
+                                        <span
+                                                class="bg-secondary-fixed text-on-secondary-fixed-variant px-4 py-1 rounded-full text-caption">CP值首選</span>
+                                </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                                <!-- Card 1 -->
+                                <div onclick="openModal('jifeng-breakfast')"
+                                        class="bg-white rounded-xl shadow-sm border border-coffee-tint hover:-translate-y-2 hover:shadow-lg transition-all duration-300 group overflow-hidden cursor-pointer">
+                                        <div class="aspect-video relative overflow-hidden">
+                                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                        data-alt="Traditional Taiwanese breakfast table with warm soy milk, deep fried dough sticks, and egg pancakes on a ceramic plate"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH2J5bQXi3zUlCNwxc6wAQLLN4s9o50OVQzF5PJJ-EAHJqBGMhsiPAQDckt88OasvYBQmgkOSFo1CxglMqGUPjRieMUw_Ct3WXCiufckZh9QmeiX0lQDPcOU-ZsRTYG_wju2WjLTXQb3zaJkXkxBECvJzgSIPUTeboryQBY-gUnlIFAsOm2f9p8utVDjOw_9xpeR55WethfArHNImf_-H9FbH_GNSlyHgh66kOOgAq0oEu08BWawOAMWtGzIu5pIBBiYQK5qVWU_k" />
+                                        </div>
+                                        <div class="p-md space-y-3">
+                                                <div class="flex justify-between items-start">
+                                                        <h3 class="font-h3 text-primary">吉峰早點</h3>
+                                                        <span class="text-orange-500 font-bold">4.8 ★</span>
+                                                </div>
+                                                <p class="text-caption text-on-surface-variant">三十年老字號，在地人最愛的傳統早餐。</p>
+                                                <div class="flex flex-wrap gap-1">
+                                                        <span
+                                                                class="text-caption bg-surface-container px-2 py-0.5 rounded">蛋餅</span>
+                                                        <span
+                                                                class="text-caption bg-surface-container px-2 py-0.5 rounded">大腸麵線</span>
+                                                </div>
+                                                <div class="pt-2 text-caption text-outline space-y-1">
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="location_on">location_on</span>
+                                                                吉峰路123號</p>
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="schedule">schedule</span> 06:00 -
+                                                                11:00</p>
+                                                </div>
+                                        </div>
+                                </div>
+                                <!-- Card 2 -->
+                                <div onclick="openModal('xuefu-beef-noodles')"
+                                        class="bg-white rounded-xl shadow-sm border border-coffee-tint hover:-translate-y-2 hover:shadow-lg transition-all duration-300 group overflow-hidden cursor-pointer">
+                                        <div class="aspect-video relative overflow-hidden">
+                                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                        data-alt="Steaming bowl of spicy beef noodles with green onions and bok choy in a rich brown broth"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB7GmztHfd8OX8zmbXULFyDR4MvSuYAp0AvWfxL6EzSNaiZI-yqGrJXwQWF34F4VbKUAYXurjofT9mKJRWTI3jLAj8DOPVj7kFiPChqE0XW-Xx3Sbq3hFT_r4exwRyx1OlFCMFaweeeFM4ukuD4NVukrXhu8lJPb0zcFOfZ6wA4I7jTJbcFZk9c7kYw9R4Lr3iRquy4SWmnTTjedAXW8p-yGPl1dlkSSDQQMo-mA1WH2b4SCdIIzA_1DSGns7eOdRLplqrNwEG0uA" />
+                                        </div>
+                                        <div class="p-md space-y-3">
+                                                <div class="flex justify-between items-start">
+                                                        <h3 class="font-h3 text-primary">學府牛肉麵</h3>
+                                                        <span class="text-orange-500 font-bold">4.5 ★</span>
+                                                </div>
+                                                <p class="text-caption text-on-surface-variant">大份量紅燒湯頭，免費續湯是學生首選。</p>
+                                                <div class="flex flex-wrap gap-1">
+                                                        <span
+                                                                class="text-caption bg-surface-container px-2 py-0.5 rounded">紅燒牛肉麵</span>
+                                                </div>
+                                                <div class="pt-2 text-caption text-outline space-y-1">
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="location_on">location_on</span>
+                                                                吉峰東路88號</p>
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="schedule">schedule</span> 11:00 -
+                                                                20:30</p>
+                                                </div>
+                                        </div>
+                                </div>
+                                <!-- Card 3 -->
+                                <div onclick="openModal('twilight-coffee')"
+                                        class="bg-white rounded-xl shadow-sm border border-coffee-tint hover:-translate-y-2 hover:shadow-lg transition-all duration-300 group overflow-hidden cursor-pointer">
+                                        <div class="aspect-video relative overflow-hidden">
+                                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                        data-alt="Aesthetic minimalist cafe table with a latte with heart-shaped foam and a blueberry cheesecake on a white plate"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuATKREfIRnk8rzw1gM7hucBSUnK787tKiuJf6qvS6D94ziFxQ6Q4Tgk7x0BgTY_aKLUHqvdC3BJCLruM4LmzN2Tu9NVDxdGjv7MWhC-t-Ft_y9x5IkCcg4b5hVHTpx8oICrjHVRdoqI7Y7KNveyvMLD0JK_n1zGb3p9lz6mtjmdr4w0ZXA-MSJbpH9lrJproYQZVoDpYHdLB2IY275bqGxXp892UixwZGqCai3fRUK5EWL5_Onl_BmJHJhPJ4kEcd3wxbvstPiLwPM" />
+                                        </div>
+                                        <div class="p-md space-y-3">
+                                                <div class="flex justify-between items-start">
+                                                        <h3 class="font-h3 text-primary">暮色咖啡</h3>
+                                                        <span class="text-orange-500 font-bold">4.9 ★</span>
+                                                </div>
+                                                <p class="text-caption text-on-surface-variant">安靜的讀書空間，精品手沖與肉桂捲。</p>
+                                                <div class="flex flex-wrap gap-1">
+                                                        <span
+                                                                class="text-caption bg-surface-container px-2 py-0.5 rounded">手沖咖啡</span>
+                                                        <span
+                                                                class="text-caption bg-surface-container px-2 py-0.5 rounded">甜點</span>
+                                                </div>
+                                                <div class="pt-2 text-caption text-outline space-y-1">
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="location_on">location_on</span>
+                                                                民生路45號</p>
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="schedule">schedule</span> 13:00 -
+                                                                22:00</p>
+                                                </div>
+                                        </div>
+                                </div>
+                                <!-- Card 4 -->
+                                <div onclick="openModal('xiaowufeng-bento')"
+                                        class="bg-white rounded-xl shadow-sm border border-coffee-tint hover:-translate-y-2 hover:shadow-lg transition-all duration-300 group overflow-hidden cursor-pointer">
+                                        <div class="aspect-video relative overflow-hidden">
+                                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                                        data-alt="Assorted Taiwanese side dishes and braised pork rice with pickled radish on a simple wooden table"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1m-hp9zBLxb3KWhUs-QT32Pz1sYx75n9RazIkAygfhR0oJH6087WqtxDAtiOdjMPoyIXwmE9PiGxz-q5dqsa6ny5FOvvnI9ENHs3ZOPeECZZV7NIfnjDyE_jen1ZYZ1WY-uX5PbRzSBakkKw1u4MvYvEj_FVcUDb7jsLIhCTwKsfaDSuZfpQkZwnIbLYqzPOenRBvJA3YEZ3UbEHlHMubPmVnr49j70n2QOrqE8DN6-ssJ9TkggqAiKBZDPtkit8idsaSljaiq8w" />
+                                        </div>
+                                        <div class="p-md space-y-3">
+                                                <div class="flex justify-between items-start">
+                                                        <h3 class="font-h3 text-primary">小霧峰便當</h3>
+                                                        <span class="text-orange-500 font-bold">4.2 ★</span>
+                                                </div>
+                                                <p class="text-caption text-on-surface-variant">均衡營養配菜，現點現炸雞腿排超酥脆。</p>
+                                                <div class="flex flex-wrap gap-1">
+                                                        <span
+                                                                class="text-caption bg-surface-container px-2 py-0.5 rounded">炸雞腿飯</span>
+                                                </div>
+                                                <div class="pt-2 text-caption text-outline space-y-1">
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="location_on">location_on</span>
+                                                                吉峰東路10號</p>
+                                                        <p class="flex items-center gap-1"><span
+                                                                        class="material-symbols-outlined text-sm"
+                                                                        data-icon="schedule">schedule</span> 11:00 -
+                                                                19:30</p>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </section>
+                <!-- Menu Gallery Section -->
+                <section class="bg-surface-container-low py-xl">
+                        <div class="max-w-[1200px] mx-auto px-6">
+                                <div class="text-center mb-lg">
+                                        <h2 class="font-h2 text-primary mb-2">人氣菜單一覽</h2>
+                                        <p class="text-on-surface-variant">看看今天想吃什麼？多樣化選擇任你挑</p>
+                                </div>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+                                        <div
+                                                class="bg-white p-2 rounded-xl shadow-sm border border-outline-variant hover:scale-[1.02] transition-transform cursor-pointer">
+                                                <img class="w-full aspect-[3/4] object-cover rounded-lg"
+                                                        data-alt="Handwritten artistic restaurant menu board with beautiful typography and small food illustrations on aged parchment paper"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFJV3Kx3v6uI-QcvKv5xarVW_tdcL3z-9pqTGKLXgRPk8wFenq1CyM6G9eJSBgwZFk5pmGQDPmAZhApqBskwHFqICh-5cVTl4RMNZOnY7TTJoIWHlu_2hXKwgUu5fyVTwLys9fpJxx0n6NW8qNCdjAMzznJ5YH8cyD_S4rR1wOgOmWxqwFzY0x2PETCOBA38Qt8l9Hti4U6evj4pMnTbDqMeOVZB_El71bmYDHtTmabYdZoDaDkEcJsOPG_NZ9Dch5Po75YzDhlpw" />
+                                                <p class="text-center mt-2 font-label-md">傳統早餐菜單</p>
+                                        </div>
+                                        <div
+                                                class="bg-white p-2 rounded-xl shadow-sm border border-outline-variant hover:scale-[1.02] transition-transform cursor-pointer">
+                                                <img class="w-full aspect-[3/4] object-cover rounded-lg"
+                                                        data-alt="Close up of a sleek modern cafe menu card leaning against a potted plant on a wooden table"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnzlJIFqSb7-My5lJKWmPBowqmDBtT8hTEGzw1AQAMYbozMkWDr4gBuxPoblKqTpltoCjdA6ThQJUl4rg0CsUlScL3H_sVEHtJd6iSYW8lVZygwziVcDC_WXmvOk2Ql7PhMlCLAJywyVVWehxR_MNCTAi8JikSi-Q46G4LlsGz_1Q1rj2jNoGIHuJ_8HuSQ5AumXlDsKgol_kZI5C-NpmZ68brAQNf_IWdtiwUYNNS-SpuEjp_MjWCDEQCMGfD7igkknQKUzIPdWo" />
+                                                <p class="text-center mt-2 font-label-md">麵食快餐菜單</p>
+                                        </div>
+                                        <div
+                                                class="bg-white p-2 rounded-xl shadow-sm border border-outline-variant hover:scale-[1.02] transition-transform cursor-pointer">
+                                                <img class="w-full aspect-[3/4] object-cover rounded-lg"
+                                                        data-alt="Elegantly designed drink menu featuring various specialty coffees and teas with price list in a minimal style"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0RfXfc1tgXUCqYuvH8kuYZK2q0x-pYDJ5OwvGS4ukomca-dF_xt-RoXFcL4CyUEX7opZoK3fx8dvUzObJoFubOUrQ4RQBCKJYZ1z63K4d_e4afrfotBhjuGic9KrfcdoP2pZVEtaaWmMXV6ILHwVd5JQSokRdntYnzsWz4dWyqDbuZFZ7qiY0zh1KxsgWQNf0AyljXbZLqixCKl84kPNMRUZwwQKARK2RuRX7uvuEuw0LhLdMg5uZFixRPsSNKy77oSJNdpBPEIU" />
+                                                <p class="text-center mt-2 font-label-md">精品飲品菜單</p>
+                                        </div>
+                                        <div
+                                                class="bg-white p-2 rounded-xl shadow-sm border border-outline-variant hover:scale-[1.02] transition-transform cursor-pointer">
+                                                <img class="w-full aspect-[3/4] object-cover rounded-lg"
+                                                        data-alt="Wooden clip board holding a printed lunch specials menu with organic texture and clean layout"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaV1BqP0922FFWHvC1sHA_jXSPaS8VOLSsRJei7cSlWZJ-rL0EveP-hyW8v2UrxtHU_bNyedLwL7GZz_x_91pdmtnPn12fKFUjAzhFR5SSl17U9zJ7PpVyg5AzRbOzXYUqqYTos7G4iCpE1zSCem6MX8OuLyKlTjG4vCSGHxRpjOglWrfT7I2lLr32w_LiuwrVYSXYSIE6Ct_5uAtyno0_6JFA9364FXavwkQ1Aj5KEIvr3gWl8GQzTsbXW-LQmVIY0s_StgWxpZM" />
+                                                <p class="text-center mt-2 font-label-md">本日特餐菜單</p>
+                                        </div>
+                                </div>
+                        </div>
+                </section>
+                <!-- Google Map Section -->
+                <section class="max-w-[1200px] mx-auto px-6 py-xl" id="map">
+                        <h2 class="font-h2 text-primary mb-lg flex items-center gap-2">
+                                <span class="material-symbols-outlined" data-icon="map">map</span>
+                                周邊美食地圖
+                        </h2>
+                        <div
+                                class="w-full h-[450px] rounded-2xl overflow-hidden shadow-sm border-2 border-surface-container-high relative">
+                                <div
+                                        class="absolute inset-0 bg-surface-container-highest flex items-center justify-center">
+                                        <img class="w-full h-full object-cover opacity-60"
+                                                data-alt="Abstract stylized map interface with colorful location markers and clean urban grid lines"
+                                                data-location="Taichung Wufeng District"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBHf_ZdzWhtOMuzMc2-Lvagn47ZsA5gnU9chEyp9tjGYqUIRijzghy31myxFcFqWWV8HwLXAKTNCG_ehSblomDk1QmiX_gWaIs2kROiOdXPRwKxPaKGfnyNbQ2J4Ukkzgv8StCErq-akZTsULRwcNsEHIdPKMFrNsOfE1eowP3C6h41z7SC-Cx0CNsH8Gosg7GaMJNE999Lf5ZaFAwRifENINKnmsV-P1wEPx37Ja7MtKwt2ZazXwZX2wC3X6AGKTc8jic97_Smmk" />
+                                        <div
+                                                class="absolute bg-white/90 backdrop-blur px-6 py-4 rounded-xl text-center shadow-xl">
+                                                <h3 class="font-h3 text-primary mb-1">朝陽科技大學區域</h3>
+                                                <p class="text-on-surface-variant">台中市霧峰區吉峰東路168號</p>
+                                        </div>
+                                </div>
+                        </div>
+                </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-stone-900 border-t border-stone-100 dark:border-stone-800">
+                <div
+                        class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 max-w-[1200px] mx-auto">
+                        <div class="flex flex-col items-center md:items-start gap-2">
+                                <div class="font-bold text-[#4B3621] text-xl">朝陽科技大學美食指南</div>
+                                <p class="font-['Plus_Jakarta_Sans'] text-sm text-stone-500">© 2024 朝陽科技大學美食指南 |
+                                        學術生活與咖啡香的完美結合</p>
+                                <div class="text-caption text-stone-400 mt-2">
+                                        地址：台中市霧峰區吉峰東路168號
+                                </div>
+                        </div>
+                        <div class="flex flex-col items-center md:items-end gap-4">
+                                <nav class="flex gap-6">
+                                        <a class="text-stone-400 hover:text-[#4B3621] font-label-md transition-all"
+                                                href="#">校園地圖</a>
+                                        <a class="text-orange-500 underline font-label-md" href="#">熱門推薦</a>
+                                        <a class="text-stone-400 hover:text-[#4B3621] font-label-md transition-all"
+                                                href="#">素食專區</a>
+                                        <a class="text-stone-400 hover:text-[#4B3621] font-label-md transition-all"
+                                                href="#">聯絡我們</a>
+                                </nav>
+                                <div class="flex items-center gap-4 text-sm text-stone-500">
+                                        <span>製作者：王小明 Student Creator</span>
+                                        <a class="hover:text-orange-600 transition-colors flex items-center gap-1"
+                                                href="https://github.com">
+                                                <span class="material-symbols-outlined text-base"
+                                                        data-icon="code">code</span> GitHub
+                                        </a>
+                                </div>
+                        </div>
+                </div>
+        </footer>
+        <!-- FAB -->
+        <button
+                class="fixed bottom-8 right-8 bg-secondary-container text-on-secondary-container p-4 rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all z-40 md:flex items-center gap-2 hidden">
+                <span class="material-symbols-outlined" data-icon="restaurant"
+                        style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                <span class="font-label-md">找附近餐廳</span>
+        </button>
+
+        <!-- Restaurant Detail Modal -->
+        <div id="restaurant-modal" class="fixed inset-0 z-[100] hidden">
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-[#33210d]/40 backdrop-blur-sm transition-opacity duration-300"
+                        onclick="closeModal()"></div>
+
+                <!-- Modal Container -->
+                <div class="absolute inset-0 flex items-center justify-center p-4 md:p-8 pointer-events-none">
+                        <div class="bg-white w-full max-w-4xl max-h-[90dvh] rounded-3xl shadow-2xl overflow-y-auto pointer-events-auto transform transition-all duration-500 scale-95 opacity-0 translate-y-4"
+                                id="modal-content">
+                                <!-- Modal Header / Banner -->
+                                <div class="relative h-48 md:h-64 bg-stone-100">
+                                        <img id="modal-banner" src="" alt="" class="w-full h-full object-cover">
+                                        <button onclick="closeModal()"
+                                                class="absolute top-4 right-4 bg-black/20 hover:bg-black/40 text-white p-2 rounded-full backdrop-blur-md transition-all">
+                                                <span class="material-symbols-outlined block">close</span>
+                                        </button>
+                                </div>
+
+                                <!-- Modal Body -->
+                                <div class="p-6 md:p-10 space-y-8">
+                                        <!-- Title and Category -->
+                                        <div>
+                                                <h2 id="modal-title" class="font-h1 text-primary mb-2"></h2>
+                                                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                                        </div>
+
+                                        <!-- Info Grid -->
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                                                <!-- Left: Description & Info -->
+                                                <div class="space-y-6">
+                                                        <section>
+                                                                <h3
+                                                                        class="font-h3 text-secondary mb-3 flex items-center gap-2">
+                                                                        <span
+                                                                                class="material-symbols-outlined">info</span>
+                                                                        特色介紹
+                                                                </h3>
+                                                                <p id="modal-description"
+                                                                        class="text-on-surface-variant leading-relaxed">
+                                                                </p>
+                                                        </section>
+
+                                                        <section class="bg-surface-container p-6 rounded-2xl space-y-4">
+                                                                <div class="flex items-start gap-3">
+                                                                        <span
+                                                                                class="material-symbols-outlined text-secondary">location_on</span>
+                                                                        <div>
+                                                                                <p class="font-bold text-primary">地址</p>
+                                                                                <p id="modal-address"
+                                                                                        class="text-on-surface-variant">
+                                                                                </p>
+                                                                        </div>
+                                                                </div>
+                                                                <div class="flex items-start gap-3">
+                                                                        <span
+                                                                                class="material-symbols-outlined text-secondary">call</span>
+                                                                        <div>
+                                                                                <p class="font-bold text-primary">電話</p>
+                                                                                <p id="modal-phone"
+                                                                                        class="text-on-surface-variant">
+                                                                                </p>
+                                                                        </div>
+                                                                </div>
+                                                        </section>
+                                                </div>
+
+                                                <!-- Right: Menu Preview -->
+                                                <section>
+                                                        <h3 class="font-h3 text-secondary mb-3 flex items-center gap-2">
+                                                                <span
+                                                                        class="material-symbols-outlined">restaurant_menu</span>
+                                                                推薦菜單
+                                                        </h3>
+                                                        <div id="modal-menu" class="grid grid-cols-2 gap-3">
+                                                                <!-- Menu items dynamically added -->
+                                                        </div>
+                                                </section>
+                                        </div>
+
+                                        <!-- Map Section -->
+                                        <section>
+                                                <h3 class="font-h3 text-secondary mb-4 flex items-center gap-2">
+                                                        <span class="material-symbols-outlined">map</span> 店家位置
+                                                </h3>
+                                                <div id="modal-map"
+                                                        class="w-full h-64 rounded-2xl overflow-hidden border border-surface-container-high bg-stone-50">
+                                                        <!-- Google Map Iframe -->
+                                                </div>
+                                        </section>
+                                </div>
+
+                                <!-- Bottom Action -->
+                                <div class="p-6 md:px-10 md:pb-10 border-t border-stone-100 flex justify-end">
+                                        <button onclick="closeModal()"
+                                                class="px-8 py-3 bg-secondary text-on-secondary rounded-full font-h3 hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+                                                關閉視窗
+                                        </button>
+                                </div>
+                        </div>
+                </div>
+        </div>
+
+        <script>
+                const restaurantsData = {
+                        'jifeng-breakfast': {
+                                name: '吉峰早點',
+                                banner: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAH2J5bQXi3zUlCNwxc6wAQLLN4s9o50OVQzF5PJJ-EAHJqBGMhsiPAQDckt88OasvYBQmgkOSFo1CxglMqGUPjRieMUw_Ct3WXCiufckZh9QmeiX0lQDPcOU-ZsRTYG_wju2WjLTXQb3zaJkXkxBECvJzgSIPUTeboryQBY-gUnlIFAsOm2f9p8utVDjOw_9xpeR55WethfArHNImf_-H9FbH_GNSlyHgh66kOOgAq0oEu08BWawOAMWtGzIu5pIBBiYQK5qVWU_k',
+                                tags: ['朝陽老店', '台式早餐', 'CP值首選'],
+                                description: '在吉峰路上屹立不搖三十載，陪伴無數朝陽人成長。這裡的蛋餅皮薄厚適中，大腸麵線湯頭鮮美，是每位新生入學後必訪的人氣名店。溫暖的豆漿配上現做的油條，是開啟一天校園生活最棒的方式。',
+                                address: '台中市霧峰區吉峰路123號',
+                                phone: '04-2330-XXXX',
+                                menu: [
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuDFJV3Kx3v6uI-QcvKv5xarVW_tdcL3z-9pqTGKLXgRPk8wFenq1CyM6G9eJSBgwZFk5pmGQDPmAZhApqBskwHFqICh-5cVTl4RMNZOnY7TTJoIWHlu_2hXKwgUu5fyVTwLys9fpJxx0n6NW8qNCdjAMzznJ5YH8cyD_S4rR1wOgOmWxqwFzY0x2PETCOBA38Qt8l9Hti4U6evj4pMnTbDqMeOVZB_El71bmYDHtTmabYdZoDaDkEcJsOPG_NZ9Dch5Po75YzDhlpw',
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuDaV1BqP0922FFWHvC1sHA_jXSPaS8VOLSsRJei7cSlWZJ-rL0EveP-hyW8v2UrxtHU_bNyedLwL7GZz_x_91pdmtnPn12fKFUjAzhFR5SSl17U9zJ7PpVyg5AzRbOzXYUqqYTos7G4iCpE1zSCem6MX8OuLyKlTjG4vCSGHxRpjOglWrfT7I2lLr32w_LiuwrVYSXYSIE6Ct_5uAtyno0_6JFA9364FXavwkQ1Aj5KEIvr3gWl8GQzTsbXW-LQmVIY0s_StgWxpZM'
+                                ],
+                                mapEmbed: '<iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.44301594916!2d120.7145!3d24.0705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693e839e!2zNDEz5Y-w5Lit5biC6Zyn5bOw5Y2A5ZCJ5bOw6LevMTIz6Jmf!5e0!3m2!1szh-TW!2stw!4v1714000000000" allowfullscreen></iframe>'
+                        },
+                        'xuefu-beef-noodles': {
+                                name: '學府牛肉麵',
+                                banner: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAB7GmztHfd8OX8zmbXULFyDR4MvSuYAp0AvWfxL6EzSNaiZI-yqGrJXwQWF34F4VbKUAYXurjofT9mKJRWTI3jLAj8DOPVj7kFiPChqE0XW-Xx3Sbq3hFT_r4exwRyx1OlFCMFaweeeFM4ukuD4NVukrXhu8lJPb0zcFOfZ6wA4I7jTJbcFZk9c7kYw9R4Lr3iRquy4SWmnTTjedAXW8p-yGPl1dlkSSDQQMo-mA1WH2b4SCdIIzA_1DSGns7eOdRLplqrNwEG0uA',
+                                tags: ['大份量', '紅燒湯頭', '學生最愛'],
+                                description: '主打紅燒牛肉麵，麵條Q彈有勁，湯頭濃郁而不膩，重點是老闆大方提供免費續湯，對於胃口大的同學們來說簡直是福音。店內小菜種類豐富，配上特製辣油更是一絕。',
+                                address: '台中市霧峰區吉峰東路88號',
+                                phone: '04-2331-XXXX',
+                                menu: [
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuCnzlJIFqSb7-My5lJKWmPBowqmDBtT8hTEGzw1AQAMYbozMkWDr4gBuxPoblKqTpltoCjdA6ThQJUl4rg0CsUlScL3H_sVEHtJd6iSYW8lVZygwziVcDC_WXmvOk2Ql7PhMlCLAJywyVVWehxR_MNCTAi8JikSi-Q46G4LlsGz_1Q1rj2jNoGIHuJ_8HuSQ5AumXlDsKgol_kZI5C-NpmZ68brAQNf_IWdtiwUYNNS-SpuEjp_MjWCDEQCMGfD7igkknQKUzIPdWo'
+                                ],
+                                mapEmbed: '<iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1!2d1!3d1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2zMTPCsDA0JzEzLjAiTiAxMjDCsDQyJzUyLjQiRQ!5e0!3m2!1szh-TW!2stw!4v1714000000000" allowfullscreen></iframe>'
+                        },
+                        'twilight-coffee': {
+                                name: '暮色咖啡',
+                                banner: 'https://lh3.googleusercontent.com/aida-public/AB6AXuATKREfIRnk8rzw1gM7hucBSUnK787tKiuJf6qvS6D94ziFxQ6Q4Tgk7x0BgTY_aKLUHqvdC3BJCLruM4LmzN2Tu9NVDxdGjv7MWhC-t-Ft_y9x5IkCcg4b5hVHTpx8oICrjHVRdoqI7Y7KNveyvMLD0JK_n1zGb3p9lz6mtjmdr4w0ZXA-MSJbpH9lrJproYQZVoDpYHdLB2IY275bqGxXp892UixwZGqCai3fRUK5EWL5_Onl_BmJHJhPJ4kEcd3wxbvstPiLwPM',
+                                tags: ['安靜氣氛', '精品手沖', '肉桂捲'],
+                                description: '遠離喧囂的秘密基地，暮色咖啡提供多款精品手沖豆及招牌肉桂捲。店內燈光柔和，配有高速無線網路與插座，是期中考周除了圖書館外的最佳首選。',
+                                address: '台中市霧峰區民生路45號',
+                                phone: '04-2339-XXXX',
+                                menu: [
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuD0RfXfc1tgXUCqYuvH8kuYZK2q0x-pYDJ5OwvGS4ukomca-dF_xt-RoXFcL4CyUEX7opZoK3fx8dvUzObJoFubOUrQ4RQBCKJYZ1z63K4d_e4afrfotBhjuGic9KrfcdoP2pZVEtaaWmMXV6ILHwVd5JQSokRdntYnzsWz4dWyqDbuZFZ7qiY0zh1KxsgWQNf0AyljXbZLqixCKl84kPNMRUZwwQKARK2RuRX7uvuEuw0LhLdMg5uZFixRPsSNKy77oSJNdpBPEIU'
+                                ],
+                                mapEmbed: '<iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1!2d1!3d1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2zMTPCsDA0JzEzLjAiTiAxMjDCsDQyJzUyLjQiRQ!5e0!3m2!1szh-TW!2stw!4v1714000000000" allowfullscreen></iframe>'
+                        },
+                        'xiaowufeng-bento': {
+                                name: '小霧峰便當',
+                                banner: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD1m-hp9zBLxb3KWhUs-QT32Pz1sYx75n9RazIkAygfhR0oJH6087WqtxDAtiOdjMPoyIXwmE9PiGxz-q5dqsa6ny5FOvvnI9ENHs3ZOPeECZZV7NIfnjDyE_jen1ZYZ1WY-uX5PbRzSBakkKw1u4MvYvEj_FVcUDb7jsLIhCTwKsfaDSuZfpQkZwnIbLYqzPOenRBvJA3YEZ3UbEHlHMubPmVnr49j70n2QOrqE8DN6-ssJ9TkggqAiKBZDPtkit8idsaSljaiq8w',
+                                tags: ['現點現炸', '酥脆雞腿', '配菜豐富'],
+                                description: '這裡的炸雞腿麵衣金黃酥脆，內裡多汁軟嫩。每天更換三種均衡配菜，並提供湯品或飲料二選一。是在趕課間隙也能快速享用到的紮實美味，CP值極高。',
+                                address: '台中市霧峰區吉峰東路10號',
+                                phone: '04-2332-XXXX',
+                                menu: [
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuDaV1BqP0922FFWHvC1sHA_jXSPaS8VOLSsRJei7cSlWZJ-rL0EveP-hyW8v2UrxtHU_bNyedLwL7GZz_x_91pdmtnPn12fKFUjAzhFR5SSl17U9zJ7PpVyg5AzRbOzXYUqqYTos7G4iCpE1zSCem6MX8OuLyKlTjG4vCSGHxRpjOglWrfT7I2lLr32w_LiuwrVYSXYSIE6Ct_5uAtyno0_6JFA9364FXavwkQ1Aj5KEIvr3gWl8GQzTsbXW-LQmVIY0s_StgWxpZM'
+                                ],
+                                mapEmbed: '<iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1!2d1!3d1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2zMTPCsDA0JzEzLjAiTiAxMjDCsDQyJzUyLjQiRQ!5e0!3m2!1szh-TW!2stw!4v1714000000000" allowfullscreen></iframe>'
+                        }
+                };
+
+                function openModal(id) {
+                        const data = restaurantsData[id];
+                        if (!data) return;
+
+                        // Populate elements
+                        document.getElementById('modal-title').innerText = data.name;
+                        document.getElementById('modal-banner').src = data.banner;
+                        document.getElementById('modal-banner').alt = data.name;
+                        document.getElementById('modal-description').innerText = data.description;
+                        document.getElementById('modal-address').innerText = data.address;
+                        document.getElementById('modal-phone').innerText = data.phone;
+                        document.getElementById('modal-map').innerHTML = data.mapEmbed;
+
+                        // Tags
+                        const tagsContainer = document.getElementById('modal-tags');
+                        tagsContainer.innerHTML = '';
+                        data.tags.forEach(tag => {
+                                const span = document.createElement('span');
+                                span.className = 'text-caption bg-surface-container-highest px-3 py-1 rounded-full text-primary';
+                                span.innerText = tag;
+                                tagsContainer.appendChild(span);
+                        });
+
+                        // Menu
+                        const menuContainer = document.getElementById('modal-menu');
+                        menuContainer.innerHTML = '';
+                        data.menu.forEach(imgUrl => {
+                                const img = document.createElement('img');
+                                img.src = imgUrl;
+                                img.className = 'w-full aspect-[3/4] object-cover rounded-xl border border-stone-100 hover:scale-[1.05] transition-transform cursor-zoom-in';
+                                menuContainer.appendChild(img);
+                        });
+
+                        // Show Modal
+                        const modal = document.getElementById('restaurant-modal');
+                        const content = document.getElementById('modal-content');
+                        modal.classList.remove('hidden');
+
+                        // Trigger animations
+                        setTimeout(() => {
+                                content.classList.remove('scale-95', 'opacity-0', 'translate-y-4');
+                                content.classList.add('scale-100', 'opacity-100', 'translate-y-0');
+                        }, 10);
+
+                        document.body.style.overflow = 'hidden';
+                }
+
+                function closeModal() {
+                        const modal = document.getElementById('restaurant-modal');
+                        const content = document.getElementById('modal-content');
+
+                        content.classList.add('scale-95', 'opacity-0', 'translate-y-4');
+                        content.classList.remove('scale-100', 'opacity-100', 'translate-y-0');
+
+                        setTimeout(() => {
+                                modal.classList.add('hidden');
+                                document.body.style.overflow = '';
+                        }, 300);
+                }
+
+                // Close on Escape
+                window.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') closeModal();
+                });
+        </script>
+</body>
+
+</html>
